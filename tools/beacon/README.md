@@ -1,5 +1,7 @@
 # Beacon 自動化（業種×地域LP＋納品）
 
+**現状（2026-12-05）: 納品の自動化は休止中。** 注文が入るまでは手動納品。Google Cloud の課金設定（Places APIキー作成）は注文が入り始めてから行う方針。登録済みGitHub Secrets: STRIPE_SECRET_KEY / OWNER_EMAIL / MAIL_FROM（※MAIL_FROMは送信ドメイン mail.gn-kamakura.com に合わせて要修正）。未登録: GOOGLE_PLACES_API_KEY / RESEND_API_KEY（Resendの mail.gn-kamakura.com はDNS未設定）。
+
 ## 構成
 1. `gen_lp.py` … `config.py` の業種×地域から `michishirube/beacon/**` とサイトマップを生成（`INDEXED_AREAS` 以外は noindex）
 2. Stripe 決済完了 → Supabase Edge Function `beacon-webhook`（署名検証）→ GitHub Actions `beacon-fulfill`
