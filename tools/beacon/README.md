@@ -10,9 +10,14 @@
 - Stripe Payment Link に項目追加: テキスト `store_name`(店舗名) / `store_address`(住所) / `competitor`(競合・任意)
 - Stripe 制限付きキー: Checkout Sessions 読取, PaymentIntents 読取・書込 → GitHub Secrets `STRIPE_SECRET_KEY`
 - GitHub Secrets: `GOOGLE_PLACES_API_KEY`, `RESEND_API_KEY`, `MAIL_FROM`(認証済みドメイン), `OWNER_EMAIL`
-- Supabase: `supabase functions deploy beacon-webhook --no-verify-jwt`、シークレット `STRIPE_WEBHOOK_SECRET`, `GITHUB_TOKEN`
+- Supabase: `supabase functions deploy beacon-webhook --no-verify-jwt`、シークレット `STRIPE_WEBHOOK_SECRET`, `BEACON_GITHUB_TOKEN`
 - Stripe Webhook に Function URL を登録（checkout.session.completed）
 
 ## 確認
 - テストモードで決済 → Actions の実行ログ・メール受信を確認
 - 手動再実行: Actions → beacon-fulfill → Run workflow（session_id）
+
+## Google Maps Platform 規約メモ（2026-12-05 時点で確認）
+- Places API の Content は place_id 以外、事前取得・保存・キャッシュ不可（緯度経度は最大30日）。本ワーカーはデータを保存せず、PDFのみ生成する。
+- 地図なしで Places のデータを表示する場合は Google ロゴによる帰属表示が必要。現状のPDFは文字表記（「データ提供: Google Maps」）のみで、**ロゴ表示は未対応**。
+- 納品PDFが「保存・再配布」に当たるかは規約文言上グレー。本格販売前に Google への確認または専門家の判断を推奨。
