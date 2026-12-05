@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鎌倉・湘南の業種別｜Googleマップ近隣競合比較診断 | ミチシルベ Beacon</title>
+<meta name="description" content="鎌倉・湘南エリアの飲食店・美容室・整体院・カフェ・雑貨店向け。Googleマップの公開データで近隣競合と比較するPDF診断の一覧。">
+<link rel="canonical" href="{{ site }}{{ base }}/">
+<style>body{font-family:'Noto Sans JP','Hiragino Sans',sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;line-height:1.9;color:#0B1F3A}a{color:#0057FB}h1{font-size:24px}h2{font-size:18px;margin-top:28px}</style></head>
+<body><h1>鎌倉・湘南の業種別 Googleマップ近隣競合比較診断</h1>
+<p>ミチシルベ Beacon は、Googleマップの公開データだけで近隣の同業店と比較するPDF診断（¥5,000・税込）です。業種と地域を選んでください。</p>
+{% for ind in industries %}<h2>{{ ind.name }}</h2><p>{% for l in ind.links %}<a href="{{ l.href }}">{{ l.label }}</a>{% if not loop.last %} / {% endif %}{% endfor %}</p>{% endfor %}
+<p><a href="{{ site }}/michishirube/">ミチシルベのトップへ</a></p></body></html>
