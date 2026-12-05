@@ -8,9 +8,11 @@ import places, report, mail
 STRIPE = "https://api.stripe.com/v1"
 auth = lambda: (os.environ["STRIPE_SECRET_KEY"], "")
 
-def field(session, key):
+def field(session, *needles):
+    """カスタムフィールドをラベル文字列で特定（日本語ラベルだと key が自動生成で不明なため）。"""
     for f in session.get("custom_fields", []):
-        if f["key"] == key and f.get("text"):
+        label = ((f.get("label") or {}).get("custom") or "")
+        if any(n in label for n in needles) and f.get("text"):
             return (f["text"].get("value") or "").strip()
     return ""
 
@@ -23,7 +25,7 @@ def main(session_id):
     if pi_obj.get("metadata", {}).get("beacon_delivered"):
         print("already delivered; skip"); return
     email = (s.get("customer_details") or {}).get("email")
-    name, addr, comp = field(s, "store_name"), field(s, "store_address"), field(s, "competitor")
+    name, addr, comp = field(s, "店舗名"), field(s, "住所"), field(s, "競合")
     try:
         target = places.find(f"{name} {addr}")
         if not target: raise RuntimeError("対象店を特定できませんでした")
