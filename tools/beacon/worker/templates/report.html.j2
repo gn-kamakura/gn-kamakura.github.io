@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="UTF-8"><style>
+@page{size:A4;margin:18mm 16mm}
+body{font-family:'Noto Sans CJK JP','Noto Sans JP','Hiragino Sans',sans-serif;font-size:10.5pt;line-height:1.7;color:#0B1F3A}
+h1{font-size:20pt;text-align:center;margin:0}.sub{text-align:center;color:#5B6B85;margin:4px 0 18px}
+h2{font-size:13pt;border-left:4px solid #0057FB;padding-left:8px;margin:20px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:9.5pt}th,td{border:1px solid #DCE3EE;padding:5px 8px;text-align:left}th{background:#F3F6FB}
+.note{font-size:8.5pt;color:#5B6B85}.me td{background:#EAF2FF;font-weight:700}
+</style></head><body>
+<h1>近隣競合ベンチマーク診断</h1>
+<p class="sub">対象店: {{ store }}　診断日: {{ date }}</p>
+<h2>この診断について</h2>
+<p>本レポートは Google Places API の公開データのみを用いた自動診断です。人による現地ヒアリングや加筆は行っておらず、店舗オーナー様の権限付与も必要ありません。</p>
+<p class="note">データ提供: Google Maps。評価・レビュー件数等は Google マップ上の公開情報に基づき、取得時点の情報です。実際の検索結果表示順とは異なる場合があります。評価は Google による検証を受けたものではありません。</p>
+<h2>対象店の基本データ</h2>
+<table><tr><th>店舗名</th><td>{{ store }}</td></tr>
+<tr><th>評価スコア</th><td>{{ target.get('rating','—') }}{% if peer_avg %}（近隣平均 {{ peer_avg }}）{% endif %}</td></tr>
+<tr><th>レビュー件数</th><td>{{ target.get('userRatingCount',0) }} 件</td></tr></table>
+<h2>近隣競合比較</h2>
+<p class="note">選定基準: 地理的範囲(半径 {{ radius }}m 以内)＋業態一致(Google マップ分類)の自動抽出{% if n_specified %}。自動抽出 {{ n_auto }} 店に加え、ご指定の競合 {{ n_specified }} 店を「ご指定」として区別して掲載しています{% endif %}。</p>
+<table><tr><th>店舗名</th><th>区分</th><th>評価</th><th>レビュー数</th><th>Google マップ</th></tr>
+{% for r in rows %}<tr class="{{ 'me' if r.kind=='対象店' else '' }}"><td>{{ r.name }}</td><td>{{ r.kind }}</td><td>{{ r.rating }}</td><td>{{ r.count }}</td><td style="font-size:7.5pt;word-break:break-all">{{ r.url }}</td></tr>{% endfor %}</table>
+<h2>プロフィール完成度チェック</h2>
+<p class="note">「改善余地あり」は、近隣の半数以上の店舗が掲載している項目のうち、貴店が未掲載のものです。Google ビジネスプロフィールの管理画面からご自身で追加できます。</p>
+<table><tr><th>項目</th><th>貴店</th><th>近隣店の掲載率</th><th>判定</th></tr>
+{% for c in checks %}<tr><td>{{ c.label }}</td><td>{{ c.mine }}</td><td>{{ c.peers }}</td><td>{{ c.verdict }}</td></tr>{% endfor %}</table>
+<h2>近隣内の立ち位置(機械判定)</h2><p>{{ summary }}</p>
+<p class="note">本診断は数値の相対比較のみを行うものです。原因分析や具体的な改善提案、集客・売上の改善の約束は含みません。</p>
+<p class="note" style="text-align:right">発行　グッドネイバーカマクラ合同会社</p>
+</body></html>
