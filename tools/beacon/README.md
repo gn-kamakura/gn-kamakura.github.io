@@ -10,7 +10,7 @@
 - Stripe Payment Link に項目追加: テキスト `store_name`(店舗名) / `store_address`(住所) / `competitor`(競合・任意)
 - Stripe 制限付きキー: Checkout Sessions 読取, PaymentIntents 読取・書込 → GitHub Secrets `STRIPE_SECRET_KEY`
 - GitHub Secrets: `GOOGLE_PLACES_API_KEY`, `RESEND_API_KEY`, `MAIL_FROM`(認証済みドメイン), `OWNER_EMAIL`
-- Supabase: `supabase functions deploy beacon-webhook --no-verify-jwt`、シークレット `STRIPE_WEBHOOK_SECRET`, `BEACON_GITHUB_TOKEN`
+- Supabase: `supabase functions deploy beacon-webhook --no-verify-jwt`、シークレット `BEACON_STRIPE_WEBHOOK_SECRET`, `BEACON_GITHUB_TOKEN`（honshitsu の既存 stripe-webhook と名前が衝突しないよう BEACON_ 接頭辞）
 - Stripe Webhook に Function URL を登録（checkout.session.completed）
 
 ## 確認
