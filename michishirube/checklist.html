@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI検索・Googleマップ 自己チェックリスト（10項目）― ミチシルベ</title>
+<meta name="description" content="お店・事業者向けの、AI検索とGoogleマップに向けた自己チェックリスト10項目。7項目はGoogleビジネスプロフィールのヘルプにもとづき、3項目はミチシルベの見立てです。">
+<link rel="canonical" href="https://www.gn-kamakura.com/michishirube/checklist.html">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=optional" rel="stylesheet">
+<style>
+  :root{ --ink:#0B1F3A; --muted:#5B6B85; --paper:#F3F6FB; --card:#FFFFFF; --line:#DCE3EE; --blue:#0057FB; --teal:#14E0B8; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:'Noto Sans JP',sans-serif; line-height:1.9; }
+  .wrap{ max-width:680px; margin:0 auto; padding:32px 20px 80px; }
+  header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; }
+  .brand{ display:flex; align-items:center; gap:9px; text-decoration:none; }
+  .brand img{ width:28px; height:28px; }
+  .brand-name{ font-weight:700; font-size:15px; color:var(--ink); }
+  .back-link{ font-size:12px; color:var(--muted); text-decoration:none; }
+  h1{ font-family:'Zen Kaku Gothic New',sans-serif; font-size:22px; font-weight:900; margin:0 0 6px; line-height:1.5; }
+  .updated{ font-size:11px; color:var(--muted); margin-bottom:24px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; box-shadow:0 6px 20px rgba(11,31,58,0.05); margin-bottom:16px; }
+  h2{ font-size:15px; font-weight:700; margin:0 0 10px; color:var(--blue); }
+  p{ font-size:13px; color:var(--muted); margin:0 0 8px; }
+  li{ font-size:13px; color:var(--muted); margin-bottom:10px; }
+  a{ color:var(--blue); }
+  label{ display:block; font-size:13px; font-weight:700; margin:14px 0 4px; }
+  input[type=text],input[type=email]{ width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; font-family:inherit; }
+  .chk{ display:block; font-weight:400; font-size:12px; color:var(--muted); }
+  .cta{ display:inline-block; background:var(--blue); color:#fff; text-decoration:none; border:0; border-radius:999px; padding:12px 24px; font-weight:700; font-size:14px; margin-top:12px; cursor:pointer; font-family:inherit; }
+  .center{ text-align:center; margin-top:16px; }
+  #list{ display:none; }
+  #list.show{ display:block; }
+  .item{ border-top:1px solid var(--line); padding:12px 0; }
+  .item:first-child{ border-top:0; }
+  .item b{ color:var(--ink); font-size:14px; }
+  .tag{ display:inline-block; font-size:10px; background:var(--paper); border:1px solid var(--line); border-radius:999px; padding:0 8px; margin-left:6px; color:var(--muted); }
+  footer{ margin-top:40px; font-size:11px; color:var(--muted); text-align:center; }
+  @media print{ header,.noprint,footer{display:none;} body{background:#fff;} .card{box-shadow:none;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="assets/favicon-192.png" alt=""><span class="brand-name">ミチシルベ</span></a><a class="back-link" href="guides.html">← 解説・調査の一覧</a></header>
+<h1>AI検索・Googleマップ 自己チェックリスト（10項目）</h1>
+<div class="updated">グッドネイバーカマクラ合同会社／無料</div>
+
+<div class="card" id="gate">
+<h2>メールアドレスを入れると、チェックリストが開きます</h2>
+<p>お店・事業者向けの10項目です。印刷やPDF保存もできます。いただいたメールアドレスへ、営業の電話や訪問はしません。ミチシルベからの案内は、実測データの更新のお知らせなどに限ります。</p>
+<form id="cl-form" action="https://formspree.io/f/xnpaokjl" method="POST">
+<label for="name">お名前（屋号でも可）</label>
+<input type="text" id="name" name="name" required>
+<label for="email">メールアドレス</label>
+<input type="email" id="email" name="email" required>
+<input type="hidden" name="_subject" value="【ミチシルベ】チェックリストの登録">
+<input type="hidden" name="_replyto" value="info@gn-kamakura.com">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<p style="margin-top:14px;">送信内容は <a href="privacy.html">プライバシーポリシー</a> に従って取り扱います。</p>
+<div class="center"><button class="cta" id="btn" type="submit">チェックリストを開く</button></div>
+</form>
+</div>
+
+<div id="list">
+<div class="card"><h2>10項目のチェックリスト</h2>
+<p>1〜7はGoogleビジネスプロフィールのヘルプにある項目、8〜10はミチシルベの見立て（仮説）です。整えても、AI検索での紹介や順位は保証できません。</p>
+<div class="item"><b>1. オーナー確認を済ませる</b><span class="tag">Google公式ヘルプの項目</span><p>Googleビジネスプロフィールで、オーナー確認が完了していますか。確認前は情報を編集できず、検索結果でも一部の機能が使えません。</p></div>
+<div class="item"><b>2. 住所・電話番号・ウェブサイトを正確に入れる</b><span class="tag">Google公式ヘルプの項目</span><p>お店の基本情報は、実際の営業情報と一致させます。移転や番号の変更があった場合は、その都度更新します。</p></div>
+<div class="item"><b>3. 営業時間と特別営業時間を入れる</b><span class="tag">Google公式ヘルプの項目</span><p>通常の営業時間に加え、祝日・年末年始・臨時休業などの特別営業時間も設定します。</p></div>
+<div class="item"><b>4. カテゴリを正しく選ぶ</b><span class="tag">Google公式ヘルプの項目</span><p>メインカテゴリは、お店の中心となる業種を選びます。必要なら追加カテゴリも設定します。</p></div>
+<div class="item"><b>5. 属性（サービス・設備）を設定する</b><span class="tag">Google公式ヘルプの項目</span><p>個室、駐車場、子連れ可、予約可など、当てはまる属性にチェックを入れます。</p></div>
+<div class="item"><b>6. 写真・動画を追加する</b><span class="tag">Google公式ヘルプの項目</span><p>外観、内観、メニュー、商品、スタッフなどの写真を、定期的に追加します。</p></div>
+<div class="item"><b>7. 口コミに返信する</b><span class="tag">Google公式ヘルプの項目</span><p>いただいた口コミには、良い内容にも改善点にも、丁寧に返信します。</p></div>
+<div class="item"><b>8. 「探されている場面」を文章で書く</b><span class="tag">ミチシルベの見立て</span><p>「子連れでランチ」「雨の日に行ける」「肩こりで通える」など、探されそうな場面を、ウェブサイトやプロフィールの説明に、お店の言葉で書き出します。</p></div>
+<div class="item"><b>9. サイトとプロフィールの情報をそろえる</b><span class="tag">ミチシルベの見立て</span><p>店名・住所・営業時間・メニューなどが、ウェブサイト、Googleのプロフィール、SNSで食い違っていないか確認します。</p></div>
+<div class="item"><b>10. 月1回、同じ質問を5回測って記録する</b><span class="tag">ミチシルベの見立て</span><p>GoogleのAIモードに、同じ質問を5回入れて、自店が何回紹介されたかを記録します（AI言及率）。やり方は「自分で確かめる方法」をご覧ください。</p></div>
+<div class="center noprint"><button class="cta" type="button" onclick="window.print()">印刷・PDFで保存</button></div></div>
+<div class="card noprint"><h2>次の一歩</h2>
+<p>自分で測る手順は <a href="guide-ai-search-self-check.html">お店がAI検索に出るか、自分で確かめる方法</a> にあります。代わりに測ってほしい方は、無料で実測します（面談・電話なし）。</p>
+<div class="center"><a class="cta" href="survey-apply.html">無料で実測してもらう</a></div></div>
+</div>
+<footer>© グッドネイバーカマクラ合同会社</footer>
+</div>
+<script>
+(function(){
+  var KEY='ms_cl_ok';
+  function show(){ document.getElementById('gate').style.display='none'; document.getElementById('list').classList.add('show'); }
+  try{ if(localStorage.getItem(KEY)==='1') show(); }catch(e){}
+  document.getElementById('cl-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    var btn=document.getElementById('btn'); btn.disabled=true; btn.textContent='送信中...';
+    var fd=new FormData(this);
+    try{
+      var res=await fetch(this.action,{method:'POST',body:fd,headers:{'Accept':'application/json'}});
+      if(!res.ok) throw new Error();
+      try{ localStorage.setItem(KEY,'1'); }catch(e){}
+      show(); window.scrollTo({top:0,behavior:'smooth'});
+      fetch('https://idjbnrohrthqsabqmfjk.supabase.co/functions/v1/log-inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service:'ミチシルベ(チェックリスト)',name:fd.get('name'),email:fd.get('email'),message:'チェックリスト登録'})}).catch(function(){});
+    }catch(err){
+      btn.disabled=false; btn.textContent='チェックリストを開く';
+      alert('送信に失敗しました。恐れ入りますが info@gn-kamakura.com までご連絡ください。');
+    }
+  });
+})();
+</script>
+</body>
+</html>
