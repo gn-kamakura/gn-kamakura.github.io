@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>無料でAI検索の紹介状況を実測します ― ミチシルベ</title>
+<meta name="description" content="お店の名前とエリアを送るだけ。GoogleのAIモードに「エリア＋目的」の質問を複数回入力し、自店が紹介されるかを無料で実測してレポートでお返しします。面談・電話なし。">
+<link rel="canonical" href="https://www.gn-kamakura.com/michishirube/survey-apply.html">
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Noto+Sans+JP:wght@400;500;700&display=optional" rel="stylesheet">
+<style>
+  :root{ --ink:#0B1F3A; --muted:#5B6B85; --paper:#F3F6FB; --card:#FFFFFF; --line:#DCE3EE; --blue:#0057FB; --teal:#14E0B8; }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{ background:var(--paper); color:var(--ink); font-family:'Noto Sans JP',sans-serif; line-height:1.9; }
+  .wrap{ max-width:680px; margin:0 auto; padding:32px 20px 80px; }
+  header{ display:flex; align-items:center; justify-content:space-between; margin-bottom:32px; }
+  .brand{ display:flex; align-items:center; gap:9px; text-decoration:none; }
+  .brand img{ width:28px; height:28px; }
+  .brand-name{ font-weight:700; font-size:15px; color:var(--ink); }
+  .back-link{ font-size:12px; color:var(--muted); text-decoration:none; }
+  h1{ font-family:'Zen Kaku Gothic New',sans-serif; font-size:22px; font-weight:900; margin:0 0 6px; line-height:1.5; }
+  .updated{ font-size:11px; color:var(--muted); margin-bottom:24px; }
+  .card{ background:var(--card); border:1px solid var(--line); border-radius:20px; padding:24px 26px; box-shadow:0 6px 20px rgba(11,31,58,0.05); margin-bottom:16px; }
+  h2{ font-size:15px; font-weight:700; margin:0 0 10px; color:var(--blue); }
+  p{ font-size:13px; color:var(--muted); margin:0 0 6px; }
+  li{ font-size:13px; color:var(--muted); margin-bottom:6px; }
+  a{ color:var(--blue); }
+  label{ display:block; font-size:13px; font-weight:700; margin:16px 0 6px; color:var(--ink); }
+  label .req{ color:#d33; font-size:11px; margin-left:6px; }
+  input[type=text],input[type=email],textarea{ width:100%; padding:11px 12px; border:1px solid var(--line); border-radius:10px; font-size:14px; font-family:inherit; background:#fff; color:var(--ink); }
+  textarea{ min-height:84px; resize:vertical; }
+  .chk{ display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:13px; color:var(--muted); font-weight:400; }
+  .chk input{ margin-top:6px; }
+  .cta{ display:inline-block; background:var(--blue); color:#fff; text-decoration:none; border:none; cursor:pointer; border-radius:999px; padding:13px 28px; font-weight:700; font-size:14px; font-family:inherit; }
+  .cta[disabled]{ opacity:.6; }
+  .center{ text-align:center; margin-top:22px; }
+  #successMsg{ display:none; }
+  #successMsg.show{ display:block; }
+  footer{ margin-top:40px; font-size:11px; color:var(--muted); text-align:center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><a class="brand" href="./"><img src="assets/favicon-192.png" alt=""><span class="brand-name">ミチシルベ</span></a><a class="back-link" href="./">← トップへ</a></header>
+<h1>自分のお店はAI検索に出る？無料で実測します</h1>
+<div class="updated">グッドネイバーカマクラ合同会社／面談・電話なし。レポートをメールでお返しします</div>
+
+<div class="card"><h2>何をするのか</h2>
+<p>お店の名前とエリアをお送りいただくと、GoogleのAIモードに「エリア＋目的」の質問（例：「○○駅周辺で子連れで行けるレストラン」）を入力し、自店が紹介されるかを複数回くり返して測ります。結果は「AI言及率（自店が挙がった回数 ÷ 質問した回数）」を中心にまとめ、メールでお返しします。</p></div>
+
+<div class="card"><h2>お約束</h2><ul>
+<li>費用は無料です。オンライン面談や電話はありません。レポートの返信のみです。</li>
+<li>営業の連絡はしません。追加のご案内は、ご希望の方にだけお送りします。</li>
+<li>受付は月5店までの先着です。上限に達した月は、翌月以降の順番でご対応します。</li>
+<li>返信の目安は、受付から5営業日以内です（混み合う場合は遅れることがあります）。</li>
+<li>AIの回答は時間や環境で変わります。測定は傾向を示すもので、紹介が増える効果を保証するものではありません。</li>
+<li>お店の名前は公開しません。下のチェックをいただいた場合のみ、店名を伏せた集計として、調査記事の素材に使うことがあります。</li></ul></div>
+
+<div class="card" id="formCard"><h2>お申し込み</h2>
+<form id="survey-form" action="https://formspree.io/f/xnpaokjl" method="POST">
+<label for="shop">店舗名・事業所名<span class="req">必須</span></label>
+<input type="text" id="shop" name="shop" required>
+<label for="biz">業種<span class="req">必須</span></label>
+<input type="text" id="biz" name="biz" placeholder="例: カフェ、美容室、整体院、雑貨店" required>
+<label for="area">お店のあるエリア（市区町村・最寄り駅）<span class="req">必須</span></label>
+<input type="text" id="area" name="area" placeholder="例: 鎌倉市、藤沢駅周辺" required>
+<label for="name">お名前<span class="req">必須</span></label>
+<input type="text" id="name" name="name" required>
+<label for="email">メールアドレス<span class="req">必須</span></label>
+<input type="email" id="email" name="email" required>
+<label for="scene">測ってほしい場面・探され方（任意）</label>
+<textarea id="scene" name="scene" placeholder="例: 子連れでランチ／雨の日に行けるカフェ／肩こりで通える整体。未記入の場合はこちらで設定します"></textarea>
+<label class="chk"><input type="checkbox" name="anon_ok" value="yes"><span>店名を伏せた集計として、調査記事に使ってもよい（任意）</span></label>
+<input type="hidden" name="_subject" value="【ミチシルベ】無料実測の申し込み">
+<input type="hidden" name="_replyto" value="info@gn-kamakura.com">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+<p style="margin-top:16px;">送信内容は <a href="privacy.html">プライバシーポリシー</a> に従って取り扱います。</p>
+<div class="center"><button class="cta" id="submitBtn" type="submit">この内容で申し込む</button></div>
+</form>
+<div id="successMsg"><h2>お申し込みを受け付けました</h2><p>ありがとうございます。受付から5営業日以内を目安に、ご入力のメールアドレスへ実測レポートをお送りします。メールが届かない場合は、info@gn-kamakura.com までご連絡ください。</p><div class="center"><a class="cta" href="./">ミチシルベのトップへ</a></div></div>
+</div>
+
+<div class="card"><h2>実測の例</h2>
+<p>実際の実測結果は、次の調査ページで公開しています。</p>
+<ul><li><a href="ai-mention-rate-kamakura.html">AI言及率を実測：同じ質問を5回くり返すと、紹介される店はどう変わる？</a></li>
+<li><a href="ai-search-kamakura.html">鎌倉の飲食店は、GoogleのAIモードにどう紹介されるのか？</a></li></ul></div>
+<footer>© グッドネイバーカマクラ合同会社</footer>
+</div>
+<script>
+document.getElementById('survey-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  var btn = document.getElementById('submitBtn');
+  btn.disabled = true; btn.textContent = '送信中...';
+  var fd = new FormData(this);
+  try {
+    var res = await fetch(this.action, { method: 'POST', body: fd, headers: { 'Accept': 'application/json' } });
+    if (res.ok) {
+      this.style.display = 'none';
+      document.getElementById('successMsg').classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      var detail = [
+        '店舗名: ' + fd.get('shop'),
+        '業種: ' + fd.get('biz'),
+        'エリア: ' + fd.get('area'),
+        '測ってほしい場面: ' + (fd.get('scene') || '(未記入)'),
+        '匿名集計の記事利用: ' + (fd.get('anon_ok') ? 'OK' : '未チェック')
+      ].join('\n');
+      fetch('https://idjbnrohrthqsabqmfjk.supabase.co/functions/v1/log-inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ service: 'ミチシルベ(無料実測)', name: fd.get('name'), email: fd.get('email'), message: detail })
+      }).catch(function(){});
+    } else { throw new Error(); }
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'この内容で申し込む';
+    alert('送信に失敗しました。恐れ入りますが info@gn-kamakura.com までご連絡ください。');
+  }
+});
+</script>
+</body>
+</html>
