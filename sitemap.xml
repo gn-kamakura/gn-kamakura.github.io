@@ -285,4 +285,16 @@
     <loc>https://www.gn-kamakura.com/michishirube/checklist.html</loc>
     <lastmod>2026-12-10</lastmod>
   </url>
+  <url>
+    <loc>https://www.gn-kamakura.com/michishirube/ai-mode-info-check-kamakura.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://www.gn-kamakura.com/michishirube/reports/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
 </urlset>
