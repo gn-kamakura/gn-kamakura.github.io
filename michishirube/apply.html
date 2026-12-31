@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>無料導入相談に申し込む | ミチシルベ</title>
-<meta name="description" content="ミチシルベの無料導入相談に申し込む。30〜60分程度、オンライン形式でBusiness Suite・Googleビジネスプロフィールの設定をサポートします。">
+<title>お申し込み | ミチシルベ</title>
+<meta name="description" content="ミチシルベの整備パック・月次おまかせのお申し込みページ。">
 
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -130,8 +130,8 @@ gtag('config', 'G-T7MV4EVEH7');
 <main>
   <div class="wrap">
     <div class="head">
-      <h1>無料導入相談に<br>申し込む</h1>
-      <p class="lede">30〜60分程度、オンライン形式で設定をサポートします。<br>店舗の状況により前後する場合があります。<br>そのまま診断のご相談も承ります。</p>
+      <h1>整備パック・月次おまかせに<br>申し込む</h1>
+      <p class="lede">打ち合わせはありません。<br>通常2営業日以内にメールでご案内します。<br>ご相談だけでも大丈夫です。</p>
     </div>
 
     <form id="apply-form" action="https://formspree.io/f/xnpaokjl" method="POST">
@@ -152,14 +152,14 @@ gtag('config', 'G-T7MV4EVEH7');
         <input type="tel" id="tel" name="tel">
       </div>
       <div class="field">
-        <label for="time">希望日時<span class="opt">(任意、第3希望まで)</span></label>
-        <input type="text" id="time" name="time" placeholder="例: 8月25日(火)14時〜、8月26日(水)終日可、8月27日(木)午前中">
+        <label for="time">ご希望のプラン・GoogleマップのURL<span class="opt">(任意)</span></label>
+        <input type="text" id="time" name="time" placeholder="例: 整備パック、https://maps.app.goo.gl/…">
       </div>
       <div class="field">
         <label for="message">ご質問・ご要望<span class="opt">(任意)</span></label>
         <textarea id="message" name="message"></textarea>
       </div>
-      <input type="hidden" name="_subject" value="【ミチシルベ】無料導入相談の申し込み">
+      <input type="hidden" name="_subject" value="【ミチシルベ】整備パック・月次おまかせの申し込み">
       <input type="hidden" name="_replyto" value="info@gn-kamakura.com">
       <button type="submit" class="submit-btn" id="submitBtn">この内容で申し込む</button>
       <p class="privacy-note">送信内容は<a href="privacy.html">プライバシーポリシー</a>に従って取り扱います。</p>
@@ -200,7 +200,7 @@ document.getElementById('apply-form').addEventListener('submit', async function(
       var detail = [
         '店舗名: ' + fd.get('shop'),
         '電話番号: ' + (fd.get('tel') || '(未記入)'),
-        '希望日時: ' + (fd.get('time') || '(未記入)'),
+        'プラン・URL: ' + (fd.get('time') || '(未記入)'),
         'ご質問: ' + (fd.get('message') || '(なし)')
       ].join('\n');
       fetch('https://idjbnrohrthqsabqmfjk.supabase.co/functions/v1/log-inquiry', {
